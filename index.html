@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB Ambiental | Katherine Bustamante — Ingeniera Ambiental</title>
+  <meta name="description" content="Consultoría ambiental profesional en Ecuador. Diagnósticos, gestión de residuos, capacitación y documentos ambientales. Trabajo remoto y presencial." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a5e3a;
+      --green-mid:   #2e8b57;
+      --green-light: #4caf7d;
+      --green-pale:  #e8f5e9;
+      --green-bg:    #f1faf4;
+      --white:       #ffffff;
+      --text-dark:   #1a1a2e;
+      --text-mid:    #4a5568;
+      --text-light:  #718096;
+      --border:      #e2e8f0;
+      --shadow:      0 4px 24px rgba(26,94,58,0.10);
+      --shadow-lg:   0 12px 40px rgba(26,94,58,0.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--green-dark); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .nav-logo span { color: var(--green-light); }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--text-mid);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--green-dark); }
+
+    .nav-cta {
+      background: var(--green-dark); color: var(--white) !important;
+      padding: 8px 20px; border-radius: 8px;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+    /* ── HERO ────────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0d3d26 40%, #1a5e3a 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; max-width: 720px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #a5d6a7;
+      font-size: 0.85rem; font-weight: 500;
+      padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15; margin-bottom: 12px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #81c784;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,0.75);
+      max-width: 560px; margin: 0 auto 40px;
+    }
+
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all .2s;
+      cursor: pointer; border: none;
+    }
+
+    .btn-primary {
+      background: var(--white); color: var(--green-dark);
+    }
+
+    .btn-primary:hover { background: #e8f5e9; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 48px;
+      margin-top: 64px; flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; color: var(--white); }
+    .stat-num { font-size: 2rem; font-weight: 700; color: #81c784; }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+    /* ── SECTION BASE ─────────────────────────────────────────────────────── */
+    section { padding: 96px 5%; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--green-mid);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: var(--text-dark);
+      line-height: 1.25; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--text-mid);
+      max-width: 560px; margin-bottom: 56px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── SERVICES ─────────────────────────────────────────────────────────── */
+    #servicios { background: var(--green-bg); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all .25s;
+      position: relative; overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem; color: var(--text-mid); line-height: 1.65;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--green-dark);
+      background: var(--green-pale);
+      padding: 3px 10px; border-radius: 100px;
+    }
+
+    /* ── ABOUT ────────────────────────────────────────────────────────────── */
+    #sobre-mi .container {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 20px;
+      aspect-ratio: 4/5;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px; text-align: center; color: var(--white);
+      position: relative; overflow: hidden;
+    }
+
+    .about-visual::after {
+      content: '🌿';
+      position: absolute; bottom: -20px; right: -10px;
+      font-size: 8rem; opacity: .1;
+    }
+
+    .about-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; margin-bottom: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .about-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .about-title { font-size: 0.9rem; color: #a5d6a7; margin-bottom: 24px; }
+
+    .about-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      font-size: 0.78rem; padding: 5px 12px;
+      border-radius: 100px;
+    }
+
+    .about-text .section-sub { margin-bottom: 28px; }
+
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+    .about-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: 0.95rem; color: var(--text-mid);
+    }
+
+    .about-list li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; margin-top: 1px;
+    }
+
+    /* ── HOW IT WORKS ─────────────────────────────────────────────────────── */
+    #proceso { background: var(--green-bg); }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute; top: 40px; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, var(--green-light), var(--green-mid));
+      z-index: 0;
+    }
+
+    .step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+
+    .step-num {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--green-dark); color: var(--white);
+      font-size: 1.6rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; border: 4px solid var(--green-bg);
+      box-shadow: var(--shadow);
+    }
+
+    .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: 0.87rem; color: var(--text-mid); }
+
+    /* ── CONTACT ──────────────────────────────────────────────────────────── */
+    #contacto {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0d3d26 100%);
+      text-align: center;
+    }
+
+    #contacto .section-label { color: #81c784; }
+    #contacto .section-title { color: var(--white); }
+    #contacto .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 48px; }
+
+    .contact-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 28px 36px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--white);
+      transition: all .25s;
+      min-width: 200px;
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+
+    .contact-card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .contact-card-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+    .contact-card-value { font-size: 0.95rem; font-weight: 600; }
+
+    /* ── CONTACT FORM ────────────────────────────────────────────────────── */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 48px; align-items: start; text-align: left;
+      margin-top: 0;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-info-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex; gap: 16px; align-items: center;
+      text-decoration: none; color: var(--white);
+      transition: all .25s;
+    }
+
+    .contact-info-card:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateX(4px);
+    }
+
+    .contact-info-icon {
+      font-size: 1.6rem; flex-shrink: 0;
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .contact-info-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-bottom: 3px; }
+    .contact-info-value { font-size: 0.9rem; font-weight: 600; }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .form-title {
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 24px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+
+    .form-group label {
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text-mid); text-transform: uppercase; letter-spacing: .05em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem; font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(46,139,87,0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--green-dark); color: var(--white);
+      border: none; border-radius: 10px;
+      padding: 14px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+      font-family: 'Inter', sans-serif;
+      margin-top: 4px;
+    }
+
+    .form-submit:hover { background: var(--green-mid); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+    .form-note {
+      font-size: 0.78rem; color: var(--text-light);
+      text-align: center; margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────────────────── */
+    footer {
+      background: #0a2918;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 5%;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ── FLOATING WA BUTTON ───────────────────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none; font-size: 1.7rem;
+      transition: all .2s;
+    }
+
+    .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 28px rgba(37,211,102,0.6); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      section { padding: 72px 5%; }
+      #sobre-mi .container { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { aspect-ratio: unset; padding: 40px 24px; }
+      .steps::before { display: none; }
+      .steps { gap: 32px; }
+      .hero-stats { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">🌿 KB<span>Ambiental</span></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌱 Consultoría Ambiental · Ecuador</div>
+      <h1>Tu aliada en <em>gestión ambiental</em> empresarial</h1>
+      <p class="hero-sub">Acompaño a empresas ecuatorianas a cumplir sus obligaciones ambientales, reducir riesgos y operar de forma sostenible — de forma remota o presencial.</p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn btn-primary">📩 Solicitar consulta gratuita</a>
+        <a href="#servicios" class="btn btn-secondary">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Servicios especializados</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Modalidad remota disponible</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Ing.</div>
+          <div class="stat-label">Título universitario oficial</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <p class="section-label">Servicios</p>
+      <h2 class="section-title">¿En qué puedo ayudarte?</h2>
+      <p class="section-sub">Soluciones ambientales a la medida de tu empresa, con enfoque práctico y resultados concretos.</p>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>Diagnóstico Ambiental</h3>
+          <p>Evaluación completa del estado ambiental de tu empresa: identificación de impactos, riesgos y oportunidades de mejora según la normativa vigente.</p>
+          <span class="service-tag">Remoto / Presencial</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">♻️</div>
+          <h3>Gestión de Residuos</h3>
+          <p>Diseño e implementación de planes de manejo de residuos sólidos, líquidos y peligrosos. Clasificación, reducción y cumplimiento normativo.</p>
+          <span class="service-tag">Remoto + visita</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📚</div>
+          <h3>Capacitación Ambiental</h3>
+          <p>Talleres y programas de formación para tu equipo: buenas prácticas ambientales, normativa, gestión de residuos y conciencia ambiental empresarial.</p>
+          <span class="service-tag">100% Remoto</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h3>Elaboración de Documentos Ambientales</h3>
+          <p>Redacción de estudios de impacto, fichas ambientales, planes de manejo, informes de cumplimiento y toda la documentación exigida por la autoridad.</p>
+          <span class="service-tag">100% Remoto</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🤝</div>
+          <h3>Acompañamiento Ambiental de Proyectos</h3>
+          <p>Asesoría continua durante el desarrollo de tu proyecto: desde la planificación hasta la obtención de permisos y el seguimiento ambiental mensual.</p>
+          <span class="service-tag">Remoto / Presencial</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="about-visual">
+        <div class="about-avatar">👩‍🔬</div>
+        <div class="about-name">Katherine Bustamante</div>
+        <div class="about-title">Ingeniera Ambiental · Ecuador</div>
+        <div class="about-pills">
+          <span class="pill">Diagnósticos ambientales</span>
+          <span class="pill">Gestión de residuos</span>
+          <span class="pill">Normativa ecuatoriana</span>
+          <span class="pill">Trabajo remoto</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Sobre mí</p>
+        <h2 class="section-title">Ingeniera Ambiental al servicio de tu empresa</h2>
+        <p class="section-sub">Soy Katherine Bustamante, Ingeniera Ambiental egresada en Ecuador. Me especializo en ayudar a empresas a entender, cumplir y mejorar su desempeño ambiental — sin complicaciones.</p>
+        <ul class="about-list">
+          <li>Título de Ingeniera Ambiental (titulación oficial)</li>
+          <li>Amplio conocimiento de la normativa ambiental ecuatoriana</li>
+          <li>Atención a empresas de todos los tamaños: PYMES y grandes empresas</li>
+          <li>Modalidad 100% remota disponible para todo el país</li>
+          <li>Comunicación clara, propuestas personalizadas y entrega puntual</li>
+          <li>Primera consulta gratuita sin compromiso</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="container">
+      <p class="section-label">Cómo trabajo</p>
+      <h2 class="section-title">Simple, claro y efectivo</h2>
+      <p class="section-sub">En cuatro pasos pasamos de tu necesidad ambiental a una solución concreta.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Conversación inicial</h3>
+          <p>Sesión gratuita de 20 min para entender tu situación y necesidades ambientales.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Propuesta personalizada</h3>
+          <p>Te envío una propuesta detallada con alcance, entregables, plazo y precio.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Ejecución del servicio</h3>
+          <p>Trabajo de forma remota o presencial según lo acordado, con actualizaciones regulares.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Entrega y seguimiento</h3>
+          <p>Recibes todos los entregables y quedo disponible para resolver dudas posteriores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <p class="section-label">Contacto</p>
+      <h2 class="section-title">Hablemos de tu proyecto</h2>
+      <p class="section-sub">La primera consulta es gratuita y sin compromiso. Completa el formulario y te respondo en menos de 24 horas.</p>
+
+      <div class="contact-layout">
+        <!-- Info cards -->
+        <div class="contact-info">
+          <a class="contact-info-card" href="mailto:ing.katherinebustamante@gmail.com">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Correo electrónico</div>
+              <div class="contact-info-value">ing.katherinebustamante@gmail.com</div>
+            </div>
+          </a>
+          <a class="contact-info-card" href="https://www.linkedin.com/in/katherine-bustamante-b31b31320" target="_blank">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">LinkedIn</div>
+              <div class="contact-info-value">Katherine Bustamante</div>
+            </div>
+          </a>
+          <div class="contact-info-card" style="cursor:default;">
+            <div class="contact-info-icon">⏱️</div>
+            <div>
+              <div class="contact-info-label">Tiempo de respuesta</div>
+              <div class="contact-info-value">Menos de 24 horas</div>
+            </div>
+          </div>
+          <div class="contact-info-card" style="cursor:default;">
+            <div class="contact-info-icon">🎁</div>
+            <div>
+              <div class="contact-info-label">Primera consulta</div>
+              <div class="contact-info-value">Gratuita y sin compromiso</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap">
+          <div class="form-title">Envíame un mensaje</div>
+          <form action="https://formspree.io/f/mwvdvadw" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" placeholder="tucorreo@empresa.com" required />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés</label>
+              <select id="servicio" name="servicio">
+                <option value="">Selecciona un servicio...</option>
+                <option>Diagnóstico ambiental</option>
+                <option>Gestión de residuos</option>
+                <option>Capacitación ambiental</option>
+                <option>Elaboración de documentos ambientales</option>
+                <option>Acompañamiento ambiental de proyectos</option>
+                <option>No estoy seguro/a aún</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje *</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame brevemente sobre tu empresa y qué necesitas..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">✉️ Enviar mensaje</button>
+            <p class="form-note">Te respondo en menos de 24 horas en días hábiles.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>KB Ambiental</strong> · Katherine Bustamante · Ingeniera Ambiental · Ecuador</p>
+    <p style="margin-top:6px">ing.katherinebustamante@gmail.com</p>
+  </footer>
+
+  <!-- FLOATING WA BUTTON -->
+  <a href="https://wa.me/593XXXXXXXXX" class="wa-float" target="_blank" title="WhatsApp">💬</a>
+
+</body>
+</html>
